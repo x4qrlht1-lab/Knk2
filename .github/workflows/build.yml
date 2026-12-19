@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q Knk.zip
+      - run: unzip -q ./*.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,6 +17,3 @@ jobs:
       - run: gradle build
         working-directory: special_mod
       - uses: actions/upload-artifact@v4
-        with:
-          name: special_mod
-          path: special_mod/build/libs/*.jar
